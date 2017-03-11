@@ -1,3 +1,12 @@
+代码说明:
+```html
+<?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>    \\产品列表href地区代码
+<?= '<?= $_GET["area"] ?>' ?>                                     \\产品名称地区代码
+//产品列表产品内容tilte代码
+<?= '<?php $title="'.$bqr["titleurl"].'";if ($_GET ["area"]) {$str = "";$cc = explode("/", "$title");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "$title"?>' ?>
+//首页header替换代码
+<?= '<?php $title="'?>[!--pagetitle--]<?= '";$str="";$cc = explode(",", "$title");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $_GET ["area"].$cc[0] ?>' ?>
+```
 1.修改/e/data/dbcache/class1.php
 - 将.html替换为.php
 2.编辑/e/class/t_function.php
@@ -14,16 +23,31 @@
 <a href="http://www.nbboye.net">简体中文</a>
 <a href="http://en.nbboye.net" style="font-family: 'arial';">English</a>
 ```
-替换为
+在下面加入
 ```html
-<a href="http://www.nbboye.net">简体中文</a>
-<a href="http://en.nbboye.net" style="font-family: 'arial';">English</a>
 <a href="/bower_components/area.html">企业分站</a>
 ```
-6.修改首页，产品列表，产品详情
+6.修改首页，每个首页有差异
 - 修改title标签，改为:
 `<title><?= '<?php $title="'?>[!--pagetitle--]<?= '";$str="";$cc = explode(",", "$title");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $_GET ["area"].$cc[0] ?>' ?></title>`
 - 修改keywords meta,改为:
 `<meta name="keywords" content="<?= '<?php $str="";$cc = explode(",", "[!--pagekey--]");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $cc[0] ?>' ?>
 " />`
+- 找到产品中心,找到形如[e:loop={'select classid,classname,classpath from [!db.pre!]enewsclass where bclassid=2 and showclass=0 order by myorder',0,24,0}]:
+```html
+<a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/"><?=$bqr[classname]?></a>
+在结尾/后面加入
+<?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>"><?= '<?= $_GET["area"] ?>' ?>
+在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
+```
+- 找到首页展示产品的地方， [e:loop={2,6,0,0,'isgood=1'}]
+在<a target="_blank" href="">
+7.修改产品列表页
+- 找到===================== SIDE MENU =====================内页侧边栏
+修改a标签`<a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/<?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>"><?= '<?= $_GET["area"] ?>' ?><?=$bqr[classname]?></a>`
+- 下面的框里修改a, p标签，分别改为
+```html
+<a href="<?php if ($_GET ["area"]) {$str = "";$cc = explode("/", "[!--titleurl--]");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "[!--titleurl--]"?>">
+```
+
 
