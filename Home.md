@@ -86,7 +86,7 @@
 10.附录
 Mark1:
 ```html
-<a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/"><?=$bqr[classname]?></a>
+<a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classname]?></a>
 在结尾/后面加入
 <?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>"><?= '<?= $_GET["area"] ?>' ?>
 在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
