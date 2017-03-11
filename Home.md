@@ -41,7 +41,9 @@
 在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
 ```
 - 找到首页展示产品的地方， [e:loop={2,6,0,0,'isgood=1'}]
+```html
 在<a target="_blank" href="">
+```
 7.修改产品列表页
 - 找到===================== SIDE MENU =====================内页侧边栏
 修改a标签`<a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/<?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>"><?= '<?= $_GET["area"] ?>' ?><?=$bqr[classname]?></a>`
