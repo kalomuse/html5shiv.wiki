@@ -19,7 +19,7 @@
 4.编辑web.configuer, 在<rules>标签内底部加入
 ```html
 <rule name="5" stopProcessing="true">
-    <match url="^en/(.*)$" ignoreCase="false" />
+    <match url="^en|mobile/(.*)$" ignoreCase="false" />
     <action type="Rewrite" url="en/{R:1}" />
 </rule>
 <rule name="1" stopProcessing="true">
