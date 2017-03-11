@@ -1,12 +1,3 @@
-代码说明:
-```html
-<?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>    \\产品列表href地区代码
-<?= '<?= $_GET["area"] ?>' ?>                                     \\产品名称地区代码
-//产品列表产品内容tilte代码
-<?= '<?php $title="'.$bqr["titleurl"].'";if ($_GET ["area"]) {$str = "";$cc = explode("/", "$title");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "$title"?>' ?>
-//首页header替换代码
-<?= '<?php $title="'?>[!--pagetitle--]<?= '";$str="";$cc = explode(",", "$title");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $_GET ["area"].$cc[0] ?>' ?>
-```
 1.修改/e/data/dbcache/class1.php
 
 - 将.html替换为.php
@@ -39,14 +30,39 @@
 <a href="/bower_components/area.html">企业分站</a>
 ```
 6.修改首页
-- 修改title标签，改为:
-`<title><?= '<?php $title="'?>[!--pagetitle--]<?= '";$str="";$cc = explode(",", "$title");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $_GET ["area"].$cc[0] ?>' ?></title>`
+- 修改title标签，代码参考9.附录Mark3
 - 修改keywords meta,改为:
 `<meta name="keywords" content="<?= '<?php $str="";$cc = explode(",", "[!--pagekey--]");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $cc[0] ?>' ?>
 " />`
 
-- 找到首页下拉显示产品的那个地方
-Mark1
+- 找到首页下拉显示产品的那个地方，代码参考9.附录Mark1
+- 找到首页展示产品的地方，这个地方存在差异性，分为跳转产品列表页或者直接跳具体详情页面
+
+- 跳转产品列表页,代码参考9.附录Mark1
+
+- 跳转详情页，将href=""引号里的内容变成 代码参考9.附录Mark2
+
+7.修改产品列表页
+- 修改<title>标签，代码参考9.附录Mark3
+
+- 找到产品列表导航的那个地方，代码参考9.附录Mark1
+
+- 找到产品详情的那个地方，这个略微有差异，这个a标签要大改,将href=""引号里的内容变成
+
+```html
+<?php if ($_GET ["area"]) {$str = "";$cc = explode("/", "[!--titleurl--]");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "[!--titleurl--]"?>
+```
+然后找到产品的名字
+在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
+
+8.产品内容页
+
+- 修改<title>标签，代码参考9.附录Mark3
+
+- 找到产品列表导航和产品详情页，代码参考9.附录Mark2
+
+9.附录
+Mark1:
 ```html
 <a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/"><?=$bqr[classname]?></a>
 在结尾/后面加入
@@ -54,23 +70,12 @@ Mark1
 在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
 ```
 
-- 找到首页展示产品的地方，这个地方存在差异性，分为跳转产品列表页或者直接跳具体详情页面
-
-- - 跳转产品列表页,和Mark1的代码一个样
-
-- - 跳转详情页，这个a标签要大改,将href=""引号里的内容变成
+Mark2:
 ```html
 <?= '<?php $title="'.$bqr["titleurl"].'";if ($_GET ["area"]) {$str = "";$cc = explode("/", "$title");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "$title"?>' ?>
 ```
-然后找到产品的名字
-在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
 
-7.修改产品列表页
-- 
-修改a标签`<a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/<?= '<?= $_GET["area"]?"area-".$_GET["area"].".html":"" ?>' ?>"><?= '<?= $_GET["area"] ?>' ?><?=$bqr[classname]?></a>`
-- 下面的框里修改a, p标签，分别改为
+Mark3:
 ```html
-<a href="<?php if ($_GET ["area"]) {$str = "";$cc = explode("/", "[!--titleurl--]");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "[!--titleurl--]"?>">
+<title><?= '<?php $title="'?>[!--pagetitle--]<?= '";$str="";$cc = explode(",", "$title");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $_GET ["area"].$cc[0] ?>' ?></title>
 ```
-
-
