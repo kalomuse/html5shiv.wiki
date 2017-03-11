@@ -16,11 +16,32 @@
 
 - 修改67 $website = ''网站地址
 
-4.登录后台->系统设置->系统参数设置->首页文件扩展名
+4.编辑web.configuer, 在<rules>标签内底部加入
+```html
+<rule name="5" stopProcessing="true">
+    <match url="^en/(.*)$" ignoreCase="false" />
+    <action type="Rewrite" url="en/{R:1}" />
+</rule>
+<rule name="1" stopProcessing="true">
+    <match url="^(.*)area-(.*)-([0-9]*).html$" ignoreCase="false" />
+    <action type="Rewrite" url="{R:1}{R:3}.php?area={R:2}" />
+</rule>
+<rule name="2" stopProcessing="true">
+    <match url="^(.*)area-(.*).html$" ignoreCase="false" />
+    <action type="Rewrite" url="{R:1}?area={R:2}" />
+</rule>
+
+<rule name="3" stopProcessing="true">
+    <match url="^(.*).html$" ignoreCase="false" />
+    <action type="Rewrite" url="{R:1}.php" />
+</rule>
+```
+
+5.登录后台->系统设置->系统参数设置->首页文件扩展名
 
 - 将.html替换为.php
 
-5.编辑公共模板变量->页面头部
+6.编辑公共模板变量->页面头部
 ```html
 <a href="http://www.nbboye.net">简体中文</a>
 <a href="http://en.nbboye.net" style="font-family: 'arial';">English</a>
@@ -29,24 +50,24 @@
 ```html
 <a href="/bower_components/area.html">企业分站</a>
 ```
-6.修改首页
-- 修改title标签，代码参考9.附录Mark3
+7.修改首页
+- 修改title标签，代码参考10.附录Mark3
 - 修改keywords meta,改为:
 `<meta name="keywords" content="<?= '<?php $str="";$cc = explode(",", "[!--pagekey--]");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $cc[0] ?>' ?>
 " />`
 
-- 找到首页下拉显示产品的那个地方，代码参考9.附录Mark1
+- 找到首页下拉显示产品的那个地方，代码参考10.附录Mark1
 - 找到首页展示产品的地方，这个地方存在差异性，分为跳转产品列表页或者直接跳具体详情页面
 
-- 跳转产品列表页,代码参考9.附录Mark1
+- 跳转产品列表页,代码参考10.附录Mark1
 
-- 跳转详情页，将href=""引号里的内容变成 代码参考9.附录Mark2
+- 跳转详情页，将href=""引号里的内容变成 代码参考10.附录Mark2
 
-7.修改产品列表页
+8.修改产品列表页
 
-- 修改`<title>`标签，代码参考9.附录Mark3
+- 修改`<title>`标签，代码参考10.附录Mark3
 
-- 找到产品列表导航的那个地方，代码参考9.附录Mark1
+- 找到产品列表导航的那个地方，代码参考10.附录Mark1
 
 - 找到产品详情的那个地方，这个略微有差异，这个a标签要大改,将href=""引号里的内容变成
 
@@ -56,13 +77,13 @@
 然后找到产品的名字
 在<?=$bqr[classname]?>前面加入<?= '<?= $_GET["area"] ?>' ?>
 
-8.产品内容页
+9.产品内容页
 
-- 修改`<title>`标签，代码参考9.附录Mark3
+- 修改`<title>`标签，代码参考10.附录Mark3
 
-- 找到产品列表导航和产品详情页，代码分别参考9.附录Mark1, 参考9.附录Mark2
+- 找到产品列表导航和产品详情页，代码分别参考10.附录Mark1, 参考10.附录Mark2
 
-9.附录
+10.附录
 Mark1:
 ```html
 <a class="a" href="<?=$public_r[newsurl]?><?=$bqr[classpath]?>/"><?=$bqr[classname]?></a>
