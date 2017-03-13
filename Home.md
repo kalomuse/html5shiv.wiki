@@ -1,14 +1,4 @@
-1.修改/e/data/dbcache/class1.php
-
-- 将.html替换为.php
-
-2.编辑/e/class/t_function.php
-
-- function sys_ShowListPage 第一行加入$dotype = '.html';
-
-- function sys_ShowListMorePage 第一行加入 $type = '.html';
-
-3.将bower_components文件夹放入网站根目录
+1.将bower_components文件夹放入网站根目录
 
 - 编辑/bower_components/GetSetMap.php
 
@@ -16,7 +6,13 @@
 
 - 修改67 $website = ''网站地址
 
-4.编辑web.configuer, 在<rules>标签内底部加入
+2.编辑/e/class/t_function.php
+
+- function sys_ShowListPage 第一行加入$dotype = '.html';
+
+- function sys_ShowListMorePage 第一行加入 $type = '.html';
+
+3.编辑web.configuer, 在<rules>标签内底部加入
 ```html
 <rule name="5" stopProcessing="true">
     <match url="^en|mobile/(.*)$" ignoreCase="false" />
@@ -36,6 +32,10 @@
     <action type="Rewrite" url="{R:1}.php" />
 </rule>
 ```
+
+1.后台栏目管理->批量设置栏目属性
+
+- 将栏目后缀改为.php
 
 5.登录后台->系统设置->系统参数设置->首页文件扩展名
 
