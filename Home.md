@@ -15,8 +15,8 @@
 3.编辑web.configuer, 在<rules>标签内底部加入
 ```html
 <rule name="5" stopProcessing="true">
-    <match url="^en|mobile/(.*)$" ignoreCase="false" />
-    <action type="Rewrite" url="en/{R:1}" />
+    <match url="^(e|en|mobile)/(.*)$" ignoreCase="false" />
+    <action type="Rewrite" url="{R:1}/{R:2}" />
 </rule>
 <rule name="1" stopProcessing="true">
     <match url="^(.*)area-(.*)-([0-9]*).html$" ignoreCase="false" />
