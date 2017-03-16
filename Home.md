@@ -94,10 +94,10 @@ Mark1:
 
 Mark2:
 ```html
-<?= '<?php $title="'.$bqr["titleurl"].'";if ($_GET ["area"]) {$str = "";$cc = explode("/", "$title");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . $last ;echo implode("/", $cc);} else echo "$title"?>' ?>
+<?= '<?php $title="'.$bqr["titleurl"].'";if ($_GET ["area"]) {$str = "";$cc = explode("/", "$title");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . str_replace(".php",".html",$last);echo implode("/", $cc);} else echo str_replace(".php",".html",$title)?>' ?>
 ```
 
 Mark3:
 ```html
-<title><?= '<?php $title="'?>[!--pagetitle--]<?= '";$str="";$cc = explode(",", "$title");if(isset($cc[1])){foreach($cc as $value) {$str.=$_GET ["area"].$value.",";}echo substr($str, 0, -1);} else echo $_GET ["area"].$cc[0] ?>' ?></title>
+<title><?php if ($_GET ["area"]) {$str = "";$cc = explode("/", "[!--titleurl--]");$last = $cc[count($cc) - 1];$cc[count($cc) - 1] = "area-" . $_GET ["area"] . "-" . str_replace(".html",".php",$last);echo implode("/", $cc);} else echo str_replace(".html",".php", "[!--titleurl--]")?></title>
 ```
