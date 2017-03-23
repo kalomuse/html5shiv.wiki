@@ -103,6 +103,9 @@ Mark3:
 ```
 
 11.后台发布内容，转换成html后缀
-进入/e/class/connect.php
-查询$r[filename].$filetype;
-将$r[filename].$filetype 改为 $r[filename].'.html';
+- 进入/e/class/connect.php
+
+- 查询$r[filename].$filetype;
+
+- 将$r[filename].$filetype 改为 $r[filename].'.html';
+
